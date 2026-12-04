@@ -37,17 +37,11 @@ jobs:
         run: npm ci
 
       - name: Inject secrets into environment file
-        run: |
-          sed -i "s|CI_REPLACE_API_URL|${{ secrets.API_URL }}|g" src/environments/environment.prod.ts
-          sed -i "s|CI_REPLACE_WHATSAPP_SERVICE_URL|${{ secrets.WHATSAPP_SERVICE_URL }}|g" src/environments/environment.prod.ts
-          sed -i "s|CI_REPLACE_ENCRYPTION_KEY|${{ secrets.APP_ENCRYPTION_KEY }}|g" src/environments/environment.prod.ts
-          echo "Secrets injected into environment.prod.ts"
-          # Verify no placeholders remain
-          if grep -q 'CI_REPLACE_' src/environments/environment.prod.ts; then
-            echo "ERROR: Placeholders remain in environment.prod.ts after injection!"
-            exit 1
-          fi
-          echo "Verified: no placeholders remain"
+        env:
+          API_URL: ${{ secrets.API_URL }}
+          WHATSAPP_SERVICE_URL: ${{ secrets.WHATSAPP_SERVICE_URL }}
+          APP_ENCRYPTION_KEY: ${{ secrets.APP_ENCRYPTION_KEY }}
+        run: node scripts/generate-env.js
 
       - name: Build production with obfuscation
         run: npm run build:secure

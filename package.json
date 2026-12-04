@@ -4,8 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
-    "build:secure": "ng build --configuration production && node scripts/obfuscate-build.js",
+    "build": "node scripts/generate-env.js && ng build",
+    "build:secure": "node scripts/generate-env.js && ng build --configuration production && node scripts/obfuscate-build.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:melizzo_Ui": "node dist/melizzo-ui/server/server.mjs"
